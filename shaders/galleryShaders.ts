@@ -93,6 +93,11 @@ export const GALLERY_FRAGMENT_SHADER = /* glsl */ `
     color *= mix(1.0, 0.82, edgeBoost * 0.52);
     color *= (1.0 + uHover * 0.14);
 
+    // Subtle studio light sweep strictly across the active hovered video tile
+    float sheenCoord = (vUv.x * 0.8 + vUv.y * 0.55) - mix(-0.4, 1.5, uHover);
+    float sheen = exp(-pow(sheenCoord * 5.2, 2.0)) * uHover * (1.0 - smoothstep(0.88, 1.0, uHover)) * 0.22;
+    color += vec3(1.0, 0.84, 0.68) * sheen;
+
     // Rounded vertical reel corners inside #050505 wall
     float radius = 0.055;
     float dist = roundedBoxSDF((vUv - 0.5) * uPlaneRes, uPlaneRes * 0.5, radius * min(uPlaneRes.x, uPlaneRes.y));

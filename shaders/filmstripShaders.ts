@@ -29,6 +29,7 @@ export const FILMSTRIP_FRAGMENT_SHADER = /* glsl */ `
   uniform float uScrollOffset;
   uniform float uOpacity;
   uniform float uHover;
+  uniform float uTime;
 
   varying vec2 vUv;
   varying float vDepth;
@@ -41,7 +42,11 @@ export const FILMSTRIP_FRAGMENT_SHADER = /* glsl */ `
 
     // Subtle film gloss lighting & depth fog
     float rim = pow(1.0 - abs(vNormalDir.z), 2.2);
-    vec3 orangeRim = vec3(1.0, 0.396, 0.0) * rim * 0.38;
+    vec3 orangeRim = vec3(1.0, 0.396, 0.0) * rim * 0.42;
+
+    // Slow specular studio light sweeping gently along the glossy film edge
+    float edgeHighlight = exp(-pow((fract(vUv.x * 2.0 - uTime * 0.045) - 0.5) * 9.0, 2.0)) * rim * 0.35;
+    orangeRim += vec3(1.0, 0.85, 0.68) * edgeHighlight;
 
     // Keep far back frames subtly darker for crisp portrait separation
     float depthShade = mix(1.05, 0.56, vDepth);

@@ -81,10 +81,10 @@ export function VideoComparison({ rawVideo, editedVideo, poster }: VideoComparis
               />
             </div>
 
-            <span className="pointer-events-none absolute top-4 left-4 rounded-full border border-white/15 bg-black/65 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white backdrop-blur-md">
+            <span className="lg-surface lg-surface--dark pointer-events-none absolute top-4 left-4 rounded-full px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white">
               Raw Footage
             </span>
-            <span className="pointer-events-none absolute top-4 right-4 rounded-full border border-[#FF6500]/50 bg-[#FF6500]/20 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#FF9D4D] backdrop-blur-md">
+            <span className="lg-surface lg-surface--orange pointer-events-none absolute top-4 right-4 rounded-full px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#FFAA65]">
               Final Edit
             </span>
 
@@ -93,7 +93,7 @@ export function VideoComparison({ rawVideo, editedVideo, poster }: VideoComparis
               className="pointer-events-none absolute inset-y-0 w-0.5 bg-[#FF6500] shadow-[0_0_16px_rgba(255,101,0,0.9)]"
               style={{ left: `${pos}%` }}
             >
-              <span className="absolute top-1/2 left-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#FF8500] bg-[#070707]/92 text-white shadow-lg">
+              <span className="lg-surface lg-surface--dark absolute top-1/2 left-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[#FF8500] text-white shadow-[0_0_24px_rgba(255,101,0,0.38)]">
                 <MoveHorizontal className="h-5 w-5 text-[#FF8500]" />
               </span>
             </div>

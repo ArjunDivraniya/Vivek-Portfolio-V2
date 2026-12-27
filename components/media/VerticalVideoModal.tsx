@@ -42,6 +42,22 @@ export function VerticalVideoModal({
   const [muted, setMuted] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [controlsVisible, setControlsVisible] = useState(true);
+  const idleTimerRef = useRef<number | null>(null);
+
+  const revealControls = () => {
+    setControlsVisible(true);
+    if (idleTimerRef.current) window.clearTimeout(idleTimerRef.current);
+    if (playing) {
+      idleTimerRef.current = window.setTimeout(() => setControlsVisible(false), 2600);
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      if (idleTimerRef.current) window.clearTimeout(idleTimerRef.current);
+    };
+  }, []);
 
   const open = index !== null && Boolean(projects[index]);
   useScrollLock(open);
@@ -113,7 +129,9 @@ export function VerticalVideoModal({
         paddingLeft: "max(0.85rem, env(safe-area-inset-left, 0px))",
         paddingRight: "max(0.85rem, env(safe-area-inset-right, 0px))",
       }}
+      onPointerMove={revealControls}
       onTouchStart={(e) => {
+        revealControls();
         touchYRef.current = e.touches[0]?.clientY ?? null;
       }}
       onTouchEnd={(e) => {
@@ -187,8 +205,13 @@ export function VerticalVideoModal({
             className="h-full w-full object-contain cursor-pointer"
           />
 
-          {/* Glass Controls */}
-          <div className="absolute inset-x-2.5 bottom-2.5 flex flex-col gap-1.5 rounded-xl border border-white/14 bg-black/72 px-3 py-2 backdrop-blur-xl">
+          {/* Glass Controls (auto-fade during active playback, stay visible while paused/focused) */}
+          <div
+            onFocus={revealControls}
+            className={`lg-surface lg-surface--dark absolute inset-x-2.5 bottom-2.5 flex flex-col gap-1.5 rounded-xl px-3 py-2 transition-opacity duration-400 ${
+              !playing || controlsVisible ? "opacity-100" : "opacity-0 pointer-events-none"
+            }`}
+          >
             <input
               type="range"
               min={0}

@@ -10,6 +10,8 @@ import { CATEGORIES, type CategoryConfig } from "@/data/categories";
 import { getProjectCountForCategory } from "@/lib/categoryUtils";
 import { soundEngine } from "@/hooks/useSound";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { AmbientGlow } from "@/components/effects/AmbientGlow";
+import { LiquidGlassButton } from "@/components/glass/LiquidGlassButton";
 import { cn } from "@/lib/utils";
 
 function AccordionPreviewMedia({
@@ -204,18 +206,23 @@ export function ExpertiseSection() {
       aria-label="Creative Expertise"
       className="relative z-25 w-full bg-[#070707] py-16 sm:py-24 lg:py-32 text-[#F7F7F5]"
     >
-      {/* Subtle orange top ambient wash */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[340px] bg-[radial-gradient(ellipse_55%_50%_at_50%_0%,rgba(255,101,0,0.12),transparent_72%)]"
-      />
+      {/* Slow GPU-composited ambient orange background illumination */}
+      <AmbientGlow mood="orange" intensity="low" />
 
       <div className="relative z-10 mx-auto w-full max-w-[1800px] px-[var(--page-padding)]">
-        {/* Thin expanding orange hairline */}
+        {/* Thin expanding orange hairline with subtle travelling highlight */}
         <div
           ref={lineRef}
           aria-hidden="true"
-          className="mb-8 sm:mb-10 h-px w-full origin-left bg-gradient-to-r from-[#FF6500] via-[#FF8500]/55 to-transparent"
+          className="lg-hairline-glow mb-8 sm:mb-10 origin-left"
+          style={
+            {
+              background:
+                "linear-gradient(to right, rgba(255,101,0,0.65), rgba(255,133,0,0.32), transparent)",
+              "--line-duration": "13s",
+              "--line-delay": "1.2s",
+            } as React.CSSProperties
+          }
         />
 
         {/* Editorial Section Heading */}
@@ -285,6 +292,19 @@ export function ExpertiseSection() {
                       "radial-gradient(ellipse 50% 80% at 72% 50%, rgba(255,101,0,0.18), transparent 72%)",
                   }}
                 />
+                {/* Illuminated top border line when panel is expanded */}
+                {isExpanded ? (
+                  <div
+                    aria-hidden="true"
+                    className="lg-hairline-glow absolute inset-x-0 top-0"
+                    style={
+                      {
+                        "--line-duration": "6s",
+                        "--line-delay": "0s",
+                      } as React.CSSProperties
+                    }
+                  />
+                ) : null}
 
                 {/* Header row */}
                 <div className="relative z-10 flex min-h-[82px] sm:min-h-[108px] lg:min-h-[116px] w-full items-center justify-between gap-3 sm:gap-4 py-3.5 sm:py-4 px-1 sm:px-4">
@@ -374,14 +394,16 @@ export function ExpertiseSection() {
                         </ul>
 
                         <div className="pt-1">
-                          <Link
+                          <LiquidGlassButton
                             href={`/work/${category.slug}`}
-                            onClick={() => soundEngine.playClick()}
-                            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-[#FF6500]/55 bg-[#FF6500]/16 px-5 sm:px-6 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F7F7F5] backdrop-blur-xl transition-all duration-300 hover:bg-[#FF6500] hover:text-[#070707]"
+                            variant="orange"
+                            magnetic
+                            reflection
+                            sweepDelay={`${idx * 1.4}s`}
                           >
                             <span>{category.ctaLabel}</span>
-                            <ArrowUpRight className="h-4 w-4" />
-                          </Link>
+                            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </LiquidGlassButton>
                         </div>
                       </div>
 

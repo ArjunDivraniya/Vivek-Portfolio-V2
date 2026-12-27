@@ -38,7 +38,17 @@ export function NextCategory({ next }: { next: CategoryConfig }) {
       </Link>
 
       <div
-        className="flex items-center justify-between border-t border-white/10 px-[4vw] pt-5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#777777]"
+        aria-hidden="true"
+        className="lg-hairline-glow"
+        style={
+          {
+            "--line-duration": "12s",
+            "--line-delay": "1s",
+          } as React.CSSProperties
+        }
+      />
+      <div
+        className="flex items-center justify-between px-[4vw] pt-5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#777777]"
         style={{
           paddingBottom: "max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + 0.75rem))",
         }}

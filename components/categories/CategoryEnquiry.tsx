@@ -1,4 +1,6 @@
 import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { AmbientGlow } from "@/components/effects/AmbientGlow";
+import { LiquidGlassButton } from "@/components/glass/LiquidGlassButton";
 import {
   getCategoryWhatsAppUrl,
   type CategoryConfig,
@@ -8,8 +10,9 @@ export function CategoryEnquiry({ category }: { category: CategoryConfig }) {
   const waUrl = getCategoryWhatsAppUrl(category);
 
   return (
-    <section className="mx-auto w-[92vw] max-w-[1680px] py-20 sm:py-28 border-t border-white/10 text-center">
-      <div className="mx-auto flex max-w-4xl flex-col items-center gap-6">
+    <section className="relative mx-auto w-[92vw] max-w-[1680px] overflow-hidden py-20 sm:py-28 border-t border-white/10 text-center">
+      <AmbientGlow mood={category.mood} intensity="low" />
+      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center gap-6">
         <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#FF8500]">
           Enquiry · {category.title}
         </span>
@@ -23,16 +26,21 @@ export function CategoryEnquiry({ category }: { category: CategoryConfig }) {
           </span>
         </h2>
 
-        <a
-          href={waUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 inline-flex min-h-[48px] items-center gap-3 rounded-full border border-[#FF8500]/60 bg-[#FF6500] px-7 sm:px-8 py-3.5 sm:py-4 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#070707] shadow-[0_0_36px_rgba(255,101,0,0.28)] transition-all duration-300 hover:bg-[#FF8500] hover:scale-[1.03]"
-        >
-          <MessageCircle className="h-4 w-4" />
-          <span>ENQUIRE ON WHATSAPP</span>
-          <ArrowUpRight className="h-4 w-4" />
-        </a>
+        <div className="mt-4">
+          <LiquidGlassButton
+            href={waUrl}
+            external
+            variant="orange"
+            magnetic
+            reflection
+            animatedBorder
+            className="min-h-[50px] px-8 py-3.5"
+          >
+            <MessageCircle className="h-4 w-4" />
+            <span>ENQUIRE ON WHATSAPP</span>
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </LiquidGlassButton>
+        </div>
       </div>
     </section>
   );

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { AmbientGlow } from "@/components/effects/AmbientGlow";
 import type { CategoryConfig } from "@/data/categories";
 
 export function CategoryHero({
@@ -34,20 +35,20 @@ export function CategoryHero({
           className="object-cover scale-110 opacity-24 blur-2xl"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#070707]/82 via-[#070707]/72 to-[#070707]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_55%_at_75%_45%,rgba(255,101,0,0.16),transparent_72%)]" />
+        <AmbientGlow mood={category.mood} intensity="medium" />
       </div>
 
       {/* Top Navigation */}
       <div className="relative z-10 mx-auto flex w-[92vw] max-w-[1680px] items-center justify-between gap-4">
         <Link
           href="/#expertise"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/16 bg-white/5 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F7F7F5] backdrop-blur-xl hover:border-[#FF6500]/60 transition-colors"
+          className="lg-surface lg-surface--dark inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F7F7F5] hover:border-[#FF6500]/60 transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5 text-[#FF6500]" />
           <span>Back to Expertise</span>
         </Link>
 
-        <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF8500]">
+        <span className="lg-surface lg-surface--orange rounded-full px-3.5 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#FFAA65]">
           {category.number} / 06
         </span>
       </div>

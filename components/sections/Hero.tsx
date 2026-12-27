@@ -213,6 +213,16 @@ export function Hero() {
           "radial-gradient(ellipse 75% 70% at 50% 48%, #FF9B32 0%, #FF8500 32%, #FF6500 66%, #E94B00 100%)",
       }}
     >
+      {/* Slow automatic warm studio illumination behind the phone & PORTFOLIO */}
+      <div
+        aria-hidden="true"
+        className="lg-hero-ambient pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 52% 48% at 50% 44%, rgba(255,212,138,0.26) 0%, rgba(255,140,40,0.08) 46%, transparent 74%)",
+        }}
+      />
+
       {/* Pointer-responsive subtle radial highlight */}
       <div
         ref={glowRef}

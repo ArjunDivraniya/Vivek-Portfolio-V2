@@ -115,22 +115,36 @@ export function Navigation() {
       {/* Fixed full-width dark translucent glass navbar revealed upon leaving Hero */}
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 w-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          "fixed inset-x-0 top-0 z-50 w-full overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
           visible
             ? "translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-full opacity-0"
         )}
         style={{
           paddingTop: "env(safe-area-inset-top, 0px)",
-          background: "rgba(8, 8, 8, 0.76)",
-          backdropFilter: "blur(22px)",
-          WebkitBackdropFilter: "blur(22px)",
-          borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
+          background:
+            "linear-gradient(180deg, rgba(16, 16, 18, 0.8) 0%, rgba(8, 8, 10, 0.72) 100%)",
+          backdropFilter: "blur(var(--glass-blur-md)) saturate(145%)",
+          WebkitBackdropFilter: "blur(var(--glass-blur-md)) saturate(145%)",
+          boxShadow:
+            "0 8px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.1)",
         }}
       >
+        {/* Ultra-subtle automatic diagonal studio reflection across navbar */}
+        <div
+          aria-hidden="true"
+          className="lg-sweep opacity-55"
+          style={
+            {
+              "--sweep-duration": "13s",
+              "--sweep-delay": "2.5s",
+            } as React.CSSProperties
+          }
+        />
+
         <nav
           aria-label="Primary navigation"
-          className="mx-auto flex h-[var(--nav-height)] w-full max-w-[1800px] items-center justify-between"
+          className="relative z-10 mx-auto flex h-[var(--nav-height)] w-full max-w-[1800px] items-center justify-between"
           style={{
             paddingLeft: "max(1rem, env(safe-area-inset-left, 0px))",
             paddingRight: "max(1rem, env(safe-area-inset-right, 0px))",
@@ -199,6 +213,18 @@ export function Navigation() {
             </button>
           </div>
         </nav>
+
+        {/* Subtle travelling orange hairline highlight along bottom edge */}
+        <div
+          aria-hidden="true"
+          className="lg-hairline-glow"
+          style={
+            {
+              "--line-duration": "12s",
+              "--line-delay": "1s",
+            } as React.CSSProperties
+          }
+        />
       </header>
 
       {/* Fullscreen Dark Frosted Glass Mobile Navigation Overlay */}

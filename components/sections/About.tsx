@@ -7,6 +7,8 @@ import { gsap, registerGsapPlugins } from "@/lib/gsap";
 import { ABOUT_CONFIG } from "@/data/about";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useWebGLSupport } from "@/hooks/useWebGLSupport";
+import { AmbientGlow } from "@/components/effects/AmbientGlow";
+import { GlassSurface } from "@/components/glass/GlassSurface";
 import { cn } from "@/lib/utils";
 
 const AboutScene = dynamic(
@@ -19,66 +21,78 @@ function FloatingGlassPanel({
   title,
   body,
   sub,
+  floatClass,
+  sweepDelay,
+  orbitDuration,
   className,
 }: {
   index: string;
   title: string;
   body: string;
   sub: string;
+  floatClass?: string;
+  sweepDelay?: string;
+  orbitDuration?: string;
   className?: string;
 }) {
-  const cardRef = useRef<HTMLDivElement>(null);
+  const tiltRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div
-      ref={cardRef}
-      data-about-panel
-      onPointerMove={(e) => {
-        if (
-          e.pointerType !== "mouse" ||
-          !cardRef.current ||
-          !window.matchMedia("(hover: hover) and (pointer: fine)").matches
-        ) {
-          return;
-        }
-        const r = cardRef.current.getBoundingClientRect();
-        const rx = ((e.clientY - r.top) / r.height - 0.5) * -8;
-        const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
-        cardRef.current.style.transform = `perspective(800px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-      }}
-      onPointerLeave={() => {
-        if (cardRef.current) {
-          cardRef.current.style.transform = "perspective(800px) rotateX(0deg) rotateY(0deg)";
-        }
-      }}
-      className={cn(
-        "rounded-[16px] sm:rounded-[20px] p-3.5 sm:p-5 lg:p-6 text-[#F5F2ED] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
-        className
-      )}
-      style={{
-        background: "rgba(255, 255, 255, 0.055)",
-        backdropFilter: "blur(24px)",
-        WebkitBackdropFilter: "blur(24px)",
-        border: "1px solid rgba(255, 255, 255, 0.14)",
-        boxShadow:
-          "inset 0 1px 0 rgba(255,157,77,0.22), 0 24px 60px rgba(0,0,0,0.45)",
-      }}
-    >
-      <div className="flex items-center justify-between gap-2 mb-1.5 sm:mb-2.5">
-        <span className="font-mono text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.22em] text-[#FF8500]">
-          {index}
-        </span>
-        <span className="h-px flex-1 bg-white/15 ml-2" aria-hidden="true" />
+    <div data-about-panel className={cn("group", className)}>
+      {/* Nested gentle automatic float wrapper (isolated from GSAP scroll transforms!) */}
+      <div className={floatClass}>
+        <div
+          ref={tiltRef}
+          onPointerMove={(e) => {
+            if (
+              e.pointerType !== "mouse" ||
+              !tiltRef.current ||
+              !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+              window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ) {
+              return;
+            }
+            const r = tiltRef.current.getBoundingClientRect();
+            const rx = ((e.clientY - r.top) / r.height - 0.5) * -6;
+            const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
+            tiltRef.current.style.transform = `perspective(800px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+          }}
+          onPointerLeave={() => {
+            if (tiltRef.current) {
+              tiltRef.current.style.transform =
+                "perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+            }
+          }}
+          className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        >
+          <GlassSurface
+            variant="dark"
+            spotlight
+            reflection
+            animatedBorder
+            sweepDelay={sweepDelay}
+            sweepDuration="12s"
+            orbitDuration={orbitDuration}
+            className="rounded-[16px] sm:rounded-[20px] p-3.5 sm:p-5 lg:p-6 text-[#F5F2ED]"
+          >
+            <div className="flex items-center justify-between gap-2 mb-1.5 sm:mb-2.5">
+              <span className="font-mono text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.22em] text-[#FF8500]">
+                {index}
+              </span>
+              <span className="h-px flex-1 bg-white/15 ml-2" aria-hidden="true" />
+            </div>
+            <h3 className="font-display text-base sm:text-lg lg:text-xl uppercase tracking-wide text-[#F5F2ED]">
+              {title}
+            </h3>
+            <p className="mt-1 sm:mt-1.5 font-sans text-[11.5px] sm:text-xs lg:text-[13px] leading-snug sm:leading-relaxed text-[#F5F2ED]/88">
+              {body}
+            </p>
+            <p className="mt-1.5 sm:mt-2 font-mono text-[8.5px] sm:text-[9.5px] uppercase tracking-[0.14em] text-[#A8A8A8]">
+              {sub}
+            </p>
+          </GlassSurface>
+        </div>
       </div>
-      <h3 className="font-display text-base sm:text-lg lg:text-xl uppercase tracking-wide text-[#F5F2ED]">
-        {title}
-      </h3>
-      <p className="mt-1 sm:mt-1.5 font-sans text-[11.5px] sm:text-xs lg:text-[13px] leading-snug sm:leading-relaxed text-[#F5F2ED]/88">
-        {body}
-      </p>
-      <p className="mt-1.5 sm:mt-2 font-mono text-[8.5px] sm:text-[9.5px] uppercase tracking-[0.14em] text-[#A8A8A8]">
-        {sub}
-      </p>
     </div>
   );
 }
@@ -373,7 +387,8 @@ export function About() {
     >
       {/* Sticky full-viewport stage */}
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#070707]">
-        {/* Large soft ambient orange backlight */}
+        {/* Large soft ambient orange backlight + slow drifting atmospheric glow */}
+        <AmbientGlow mood="orange" intensity="medium" />
         <div
           ref={glowRef}
           aria-hidden="true"
@@ -484,6 +499,9 @@ export function About() {
             <FloatingGlassPanel
               key={panel.index}
               {...panel}
+              floatClass={i === 0 ? "lg-float-1" : i === 1 ? "lg-float-2" : "lg-float-3"}
+              sweepDelay={`${i * 2.8}s`}
+              orbitDuration={i === 0 ? "9s" : i === 1 ? "11.5s" : "13.5s"}
               className={cn(
                 "opacity-0",
                 i === 1 && "lg:-translate-y-4"
