@@ -1,26 +1,133 @@
 @import "tailwindcss";
+@import "../styles/glass.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand palette */
+  --hero-primary: #ff6500;
+  --hero-bright: #ff8500;
+  --hero-highlight: #ff9b32;
+  --hero-edge: #e94b00;
+  --about-bg: #ff7100;
+  --gallery-bg: #050505;
+  --primary-black: #080808;
+  --contact-bg: #f1eee9;
+  --secondary-text: #555555;
+  --white: #ffffff;
+  --glass-bg: rgba(12, 12, 12, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --orange-glow: rgba(255, 101, 0, 0.25);
+
+  /* Centralized responsive design system tokens */
+  --page-padding: clamp(16px, 4vw, 88px);
+  --section-spacing: clamp(64px, 9vw, 168px);
+  --content-max-width: 1800px;
+  --body-size: clamp(15px, 1.08vw, 19px);
+  --section-title: clamp(44px, 8.2vw, 152px);
+  --nav-height: clamp(54px, 4.4vw, 66px);
+  --glass-radius: clamp(12px, 1.4vw, 22px);
+
+  /* Safe-area insets for notched phones & Dynamic Island */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-anton), "Anton", Impact, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: #050505;
+  color: #080808;
+  overflow-x: clip;
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #050505;
+  color: #080808;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure anchored sections clear the fixed frosted navbar */
+section[id] {
+  scroll-margin-top: calc(var(--nav-height) + var(--safe-top));
+}
+
+::selection {
+  background: #080808;
+  color: #ff8500;
+}
+
+/* Subtle cinematic grain */
+.cinema-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  mix-blend-mode: overlay;
+}
+
+/* Disable subtle grain on low-height mobile landscape & reduced motion for GPU headroom */
+@media (prefers-reduced-motion: reduce) {
+  .cinema-grain {
+    display: none;
+  }
+}
+
+/* Improve touch responsiveness & eliminate sticky hover on touch devices */
+@media (pointer: coarse) {
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #ff6500;
+  outline-offset: 2px;
+}
+
+/* Clean custom range input thumb across Safari/Chrome/Firefox */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: #ff6500;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: #ff6500;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Short-screen mobile landscape helper rules for Hero & typography */
+@media (orientation: landscape) and (max-height: 520px) {
+  .hero-landscape-word {
+    position: relative !important;
+    top: auto !important;
+    margin-top: -4svh;
+  }
+  .hero-landscape-hand {
+    height: 82svh !important;
+  }
 }
